@@ -1,0 +1,54 @@
+<%- include('layouts/header') %>
+
+<div class="container">
+    <h2>Edit User</h2>
+    <form action="/update/<%= user._id %>" method="POST" enctype="multipart/form-data">
+        <div class="field">
+            <label for="name"></label>
+            <input type="text" placeholder="Enter Name" id="name" name="name" value="<%= user.name %>" required>
+        </div>
+        <div class="field">
+            <label for="email"></label>
+            <input type="text" placeholder="Enter Email" id="email" name="email" value="<%= user.email %>" required>
+        </div>
+        <div class="field">
+            <label for="phone"></label>
+            <input type="tel" placeholder="Enter Phone number" id="phone" name="phone" value="<%= user.phone %>" required>
+        </div>
+        <div class="field">
+            <label for="image">Select Image</label>
+            <input type="file" id="image" name="image" class="edit-user-input" required>
+            <img src="/uploads/<%= user.image %>" alt="preview" class="preview" style="width: 250px; aspect-ratio: 3/4;">
+        </div>
+        <div class="field">
+            <label for="submitBtn"></label>
+            <input type="submit" value="Update User" id="submitBtn" name="submitBtn">
+        </div>
+    </form>
+</div>
+
+<script>
+    const editUserInput = document.querySelector('.edit-user-input');
+    const previewImg = document.querySelector('.preview');
+    const previewImgSrc = previewImg.src;
+
+    editUserInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+
+        if(file) {
+            console.log('reading the file...')
+            const reader = new FileReader();
+        
+            reader.addEventListener('load', (e) => {
+                const imgSrc = e.target.result;
+                previewImg.src = imgSrc;
+            });
+
+            reader.readAsDataURL(file);
+        }
+    });
+
+    const formEl = document.querySelector('form');
+</script>
+
+<%- include('layouts/footer') %>

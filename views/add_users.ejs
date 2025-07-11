@@ -1,0 +1,58 @@
+<%- include('layouts/header') %>
+
+<div class="container">
+    <h2>Add User</h2>
+    <form action="/add" method="POST" enctype="multipart/form-data">
+        <div class="field">
+            <label for="name"></label>
+            <input type="text" placeholder="Enter Name" id="name" name="name" required>
+        </div>
+        <div class="field">
+            <label for="email"></label>
+            <input type="text" placeholder="Enter Email" id="email" name="email" required>
+        </div>
+        <div class="field">
+            <label for="phone"></label>
+            <input type="tel" placeholder="Enter Phone number" id="phone" name="phone" required>
+        </div>
+        <div class="field">
+            <label for="image">Select Image</label>
+            <input type="file" id="image" class="add-user-input" name="image" required>
+            <div class="preview">
+                <img src="" alt="preview" class="preview-img">
+            </div>
+        </div>
+        <div class="field">
+            <label for="submitBtn"></label>
+            <input type="submit" value="Add User" id="submitBtn" name="submitBtn">
+        </div>
+        <!-- <button type="submit">Add User</button> -->
+    </form>
+</div>
+
+<script>
+    const previewImg = document.querySelector('.preview-img');
+    const addUserInputEl = document.querySelector('.add-user-input');
+    console.log(addUserInputEl);
+
+    addUserInputEl.addEventListener('change', (e) => {
+        console.log('changed')
+        
+        console.log(e.target.files)
+        const file = e.target.files[0];
+
+        const reader = new FileReader();
+
+        if(file) {
+            reader.onload = (e) => {
+                const imgSrc = e.target.result;
+                previewImg.src = imgSrc
+            };
+
+            reader.readAsDataURL(file)
+        }
+    })
+
+</script>
+
+<%- include('layouts/footer') %>

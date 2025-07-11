@@ -1,0 +1,53 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 15px
+}
+
+h2 {
+    font-size: 20px;
+}
+button, input[type="submit"] {
+    cursor: pointer
+}
+form {
+    width: 300px;
+    height: auto;
+    background: white;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    border: 1px solid gray
+}
+form > div {
+    width: 100%;
+    display: flex;
+    flex-direction: column
+}
+form input {
+    width: 100%;
+    border: none;
+    padding: 8px;
+    border-bottom: 1px solid lightgray
+}
+form input[type = 'submit'] {
+    width: 80%;
+    margin: auto;
+    border-radius: 24px;
+    background: #500050;
+    color: white;
+    border: none;
+    margin-top: 8px
+}
+form .preview-img, form img.preview {
+    width: 100%;
+    aspect-ratio: 1/1;
+    align-self: center;
+}
+form input::placeholder {
+    font-size: .9em
+}

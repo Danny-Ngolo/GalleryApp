@@ -1,0 +1,62 @@
+<%- include('layouts/header') %>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-12">
+            <% if(message) { %>
+                <div class="message">
+                    <strong> <%= message.message %></strong>
+                    <button class="close-message-button">Close</button>
+                </div>
+            <% } %>
+            <div class="table-responsive">
+                
+
+            <% if(users.length) { %>
+                <table class="table table-stripped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                    <% users.forEach((user, index) => { %>
+                        <tr>
+                            <td><%= index %></td>
+                            <td><img src="/uploads/<%= user.image %>" alt="img" style="width: 50px; height: 50px"></td>
+                            <td><%= user.name %></td>
+                            <td><%= user.email %></td>
+                            <td><%= user.phone %></td>
+                            <td>
+                                <a href="/edit/<%= user._id %>"><img style="width: 20px; height: 20px" src="images/black-edit.png" alt="black-edit"></a>
+                                <a href="/delete/<%= user._id %>"><img style="width: 20px; height: 20px" src="images/black-delete.png" alt="black-delete"></a>
+                            </td>
+                        </tr>                        
+                    <% }) %>
+                    </tbody>
+                </table>  
+            <% } else { %>
+                <h2><i>No user found in the database. The list is still empty</i></h2>
+            <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const closeMessageButton = document.querySelector('.close-message-button');
+
+    if(closeMessageButton) {
+        closeMessageButton.addEventListener('click', (e) => {
+            closeMessageButton.parentElement.style.display = 'none'
+        })
+    }
+</script>
+
+<%- include('layouts/footer') %>
